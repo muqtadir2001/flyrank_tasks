@@ -1,0 +1,8 @@
+{
+  "name": "AI Website Readiness & Visibility System",
+  "description": "Research platform for auditing website AI search readiness, content extractability, and predicting generative search citation likelihood.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "project_name": "AI Website Readiness and Generative Search Visibility Prediction System",
+  "version": "0.1.0-phase1",
+  "database": {
+    "sqlite_path": "data/readiness_system.db",
+    "enable_foreign_keys": true
+  },
+  "crawler": {
+    "max_depth": 3,
+    "max_pages": 50,
+    "request_delay_seconds": 1.0,
+    "timeout_seconds": 15,
+    "max_retries": 2,
+    "respect_robots_txt": true,
+    "user_agent": "AIReadinessResearchBot/1.0 (+research-evaluation; respects-robots-txt)"
+  },
+  "ai_crawler_agents": [
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "PerplexityBot",
+    "Google-Extended"
+  ],
+  "scoring_weights": {
+    "technical_accessibility": 25.0,
+    "structured_data_quality": 20.0,
+    "content_extractability": 25.0,
+    "information_citation_quality": 15.0,
+    "ai_crawler_policy": 15.0
+  },
+  "logging": {
+    "level": "INFO",
+    "log_dir": "reports/logs"
+  }
+}
