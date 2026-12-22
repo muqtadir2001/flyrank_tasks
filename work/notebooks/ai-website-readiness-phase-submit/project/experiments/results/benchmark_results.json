@@ -1,0 +1,393 @@
+{
+  "task_disclosure": "Predicts a heuristic high_extractability_tier from 16 structural/technical signals using four-fold domain-grouped out-of-fold evaluation. It does not predict observed AI citations.",
+  "crawl_success_rate": 1.0,
+  "total_audited_pages": 55,
+  "distinct_domains": 10,
+  "crawl_stats": [
+    {
+      "pages_discovered": 46,
+      "pages_audited": 6,
+      "pages_failed": 0,
+      "pages_filtered": 40,
+      "overall_readiness_score": 67.25,
+      "domain_group": "site_02"
+    },
+    {
+      "pages_discovered": 18,
+      "pages_audited": 6,
+      "pages_failed": 0,
+      "pages_filtered": 12,
+      "overall_readiness_score": 76.91,
+      "domain_group": "site_06"
+    },
+    {
+      "pages_discovered": 38,
+      "pages_audited": 6,
+      "pages_failed": 0,
+      "pages_filtered": 32,
+      "overall_readiness_score": 53.92,
+      "domain_group": "site_08"
+    },
+    {
+      "pages_discovered": 62,
+      "pages_audited": 6,
+      "pages_failed": 0,
+      "pages_filtered": 56,
+      "overall_readiness_score": 48.4,
+      "domain_group": "site_10"
+    },
+    {
+      "pages_discovered": 1,
+      "pages_audited": 1,
+      "pages_failed": 0,
+      "pages_filtered": 0,
+      "overall_readiness_score": 36.53,
+      "domain_group": "site_03"
+    },
+    {
+      "pages_discovered": 758,
+      "pages_audited": 6,
+      "pages_failed": 0,
+      "pages_filtered": 752,
+      "overall_readiness_score": 52.38,
+      "domain_group": "site_05"
+    },
+    {
+      "pages_discovered": 111,
+      "pages_audited": 6,
+      "pages_failed": 0,
+      "pages_filtered": 105,
+      "overall_readiness_score": 63.98,
+      "domain_group": "site_09"
+    },
+    {
+      "pages_discovered": 167,
+      "pages_audited": 6,
+      "pages_failed": 0,
+      "pages_filtered": 161,
+      "overall_readiness_score": 70.09,
+      "domain_group": "site_04"
+    },
+    {
+      "pages_discovered": 49,
+      "pages_audited": 6,
+      "pages_failed": 0,
+      "pages_filtered": 43,
+      "overall_readiness_score": 60.55,
+      "domain_group": "site_07"
+    },
+    {
+      "pages_discovered": 112,
+      "pages_audited": 6,
+      "pages_failed": 0,
+      "pages_filtered": 106,
+      "overall_readiness_score": 80.03,
+      "domain_group": "site_01"
+    }
+  ],
+  "model_comparison": {
+    "logistic_regression": {
+      "accuracy": 0.6909,
+      "precision": 0.7436,
+      "recall": 0.8056,
+      "f1": 0.7733,
+      "roc_auc": 0.6652,
+      "pr_auc": 0.7386,
+      "ndcg_at_10": 0.5658,
+      "tp": 29,
+      "fp": 10,
+      "tn": 9,
+      "fn": 7
+    },
+    "random_forest": {
+      "accuracy": 0.7636,
+      "precision": 0.7949,
+      "recall": 0.8611,
+      "f1": 0.8267,
+      "roc_auc": 0.8538,
+      "pr_auc": 0.9018,
+      "ndcg_at_10": 0.9216,
+      "tp": 31,
+      "fp": 8,
+      "tn": 11,
+      "fn": 5
+    },
+    "gradient_boosting": {
+      "accuracy": 0.8182,
+      "precision": 0.825,
+      "recall": 0.9167,
+      "f1": 0.8684,
+      "roc_auc": 0.8757,
+      "pr_auc": 0.9019,
+      "ndcg_at_10": 0.9052,
+      "tp": 33,
+      "fp": 7,
+      "tn": 12,
+      "fn": 3
+    }
+  },
+  "domain_folds": [
+    {
+      "fold": 1,
+      "held_out_domain_groups": [
+        "site_02",
+        "site_07",
+        "site_10"
+      ],
+      "n_pages": 18,
+      "positive_rate": 0.667,
+      "rf_roc_auc": 0.9722,
+      "rf_f1": 0.8889
+    },
+    {
+      "fold": 2,
+      "held_out_domain_groups": [
+        "site_01",
+        "site_03",
+        "site_06"
+      ],
+      "n_pages": 13,
+      "positive_rate": 0.769,
+      "rf_roc_auc": 0.9,
+      "rf_f1": 0.9524
+    },
+    {
+      "fold": 3,
+      "held_out_domain_groups": [
+        "site_04",
+        "site_05"
+      ],
+      "n_pages": 12,
+      "positive_rate": 0.583,
+      "rf_roc_auc": 0.8,
+      "rf_f1": 0.7778
+    },
+    {
+      "fold": 4,
+      "held_out_domain_groups": [
+        "site_08",
+        "site_09"
+      ],
+      "n_pages": 12,
+      "positive_rate": 0.583,
+      "rf_roc_auc": 1.0,
+      "rf_f1": 0.4444
+    }
+  ],
+  "permutation_importance": [
+    {
+      "feature": "main_to_boilerplate_ratio",
+      "importance_auc_drop": 0.1023
+    },
+    {
+      "feature": "title_length",
+      "importance_auc_drop": 0.0196
+    },
+    {
+      "feature": "meta_description_length",
+      "importance_auc_drop": 0.0047
+    },
+    {
+      "feature": "internal_link_count",
+      "importance_auc_drop": 0.0044
+    },
+    {
+      "feature": "response_time_ms",
+      "importance_auc_drop": 0.0024
+    },
+    {
+      "feature": "h3_count",
+      "importance_auc_drop": 0.0006
+    },
+    {
+      "feature": "image_alt_ratio",
+      "importance_auc_drop": 0.0003
+    },
+    {
+      "feature": "has_canonical",
+      "importance_auc_drop": 0.0
+    },
+    {
+      "feature": "heading_hierarchy_valid",
+      "importance_auc_drop": 0.0
+    },
+    {
+      "feature": "h1_count",
+      "importance_auc_drop": 0.0
+    },
+    {
+      "feature": "h2_count",
+      "importance_auc_drop": 0.0
+    },
+    {
+      "feature": "json_ld_valid_count",
+      "importance_auc_drop": 0.0
+    },
+    {
+      "feature": "sitemap_available",
+      "importance_auc_drop": 0.0
+    },
+    {
+      "feature": "robots_txt_available",
+      "importance_auc_drop": 0.0
+    },
+    {
+      "feature": "llms_txt_available",
+      "importance_auc_drop": 0.0
+    },
+    {
+      "feature": "ai_bots_allowed_ratio",
+      "importance_auc_drop": 0.0
+    }
+  ],
+  "lr_coefficients": [
+    {
+      "feature": "main_to_boilerplate_ratio",
+      "coefficient": 1.5938
+    },
+    {
+      "feature": "meta_description_length",
+      "coefficient": 0.6714
+    },
+    {
+      "feature": "title_length",
+      "coefficient": 0.655
+    },
+    {
+      "feature": "has_canonical",
+      "coefficient": 0.6368
+    },
+    {
+      "feature": "image_alt_ratio",
+      "coefficient": -0.534
+    },
+    {
+      "feature": "robots_txt_available",
+      "coefficient": 0.3521
+    },
+    {
+      "feature": "ai_bots_allowed_ratio",
+      "coefficient": 0.3521
+    },
+    {
+      "feature": "internal_link_count",
+      "coefficient": 0.3047
+    },
+    {
+      "feature": "h3_count",
+      "coefficient": -0.2871
+    },
+    {
+      "feature": "sitemap_available",
+      "coefficient": 0.2024
+    },
+    {
+      "feature": "response_time_ms",
+      "coefficient": 0.1989
+    },
+    {
+      "feature": "json_ld_valid_count",
+      "coefficient": -0.1929
+    },
+    {
+      "feature": "h2_count",
+      "coefficient": -0.1768
+    },
+    {
+      "feature": "heading_hierarchy_valid",
+      "coefficient": 0.1576
+    },
+    {
+      "feature": "h1_count",
+      "coefficient": -0.1555
+    },
+    {
+      "feature": "llms_txt_available",
+      "coefficient": 0.0
+    }
+  ],
+  "domain_error_analysis": {
+    "site_02": {
+      "n_pages": 6,
+      "positives": 4,
+      "correct": 5,
+      "false_positives": 1,
+      "false_negatives": 0,
+      "accuracy": 0.8333
+    },
+    "site_06": {
+      "n_pages": 6,
+      "positives": 4,
+      "correct": 6,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0
+    },
+    "site_08": {
+      "n_pages": 6,
+      "positives": 3,
+      "correct": 4,
+      "false_positives": 0,
+      "false_negatives": 2,
+      "accuracy": 0.6667
+    },
+    "site_10": {
+      "n_pages": 6,
+      "positives": 2,
+      "correct": 4,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "accuracy": 0.6667
+    },
+    "site_03": {
+      "n_pages": 1,
+      "positives": 0,
+      "correct": 0,
+      "false_positives": 1,
+      "false_negatives": 0,
+      "accuracy": 0.0
+    },
+    "site_05": {
+      "n_pages": 6,
+      "positives": 4,
+      "correct": 4,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "accuracy": 0.6667
+    },
+    "site_09": {
+      "n_pages": 6,
+      "positives": 4,
+      "correct": 3,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "accuracy": 0.5
+    },
+    "site_04": {
+      "n_pages": 6,
+      "positives": 3,
+      "correct": 4,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "accuracy": 0.6667
+    },
+    "site_07": {
+      "n_pages": 6,
+      "positives": 6,
+      "correct": 6,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0
+    },
+    "site_01": {
+      "n_pages": 6,
+      "positives": 6,
+      "correct": 6,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0
+    }
+  },
+  "public_release_note": "Hostnames and page URLs are removed; domain groups are pseudonymized.",
+  "evaluation_note": "Logistic Regression C=1.0 was fixed before evaluation; preprocessing is fitted on each training fold. Rule-based readiness and hybrid scores are not interpreted as fair baselines because their composite score overlaps downstream target components."
+}
